@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Alle Spiele der FIFA Fußball-Weltmeisterschaft 2026 im Überblick – Spielplan, Ergebnisse und Spielzeiten aus den USA, Kanada und Mexiko in Echtzeit.">
+    <meta name="keywords"
+        content="WM 2026 Spielplan, FIFA 2026 Spiele, Weltmeisterschaft Ergebnisse, WM 2026 Spielzeiten, World Cup 2026 Schedule">
+    <meta name="author" content="StahFoot – Universitätsprojekt 2026">
+    <meta name="language" content="de">
+    <meta property="og:title" content="WM 2026 Spielplan & Ergebnisse – Alle Spiele live | StahFoot">
+    <meta property="og:description"
+        content="Der komplette Spielplan der FIFA WM 2026 – Ergebnisse, Spielzeiten und Gruppen live verfolgen.">
+    <meta property="og:image" content="Playr.jpg.jpeg">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_DE">
+    <title>WM 2026 Spielplan & Ergebnisse – Alle Spiele | StahFoot</title>
+    <link rel="icon" type="image/svg+xml" href="img/StahFoot-02.svg">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://widgets.api-sports.io/3.1.0/widgets.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div id="container">
+            <div id="logo">
+                <a href="index.html"><img src="img/StahFoot-01.svg" alt="logo StahFoot Designer"></a>
+            </div>
+            <nav id="menu">
+                <input type="checkbox" name="checkbox" id="check">
+                <label for="check">
+
+                    <span id="burger">☰</span>
+                </label>
+                <ul class="list">
+                    <li id="close">
+                        <label for="check">
+                            <span id="end">✕</span>
+                        </label>
+                    </li>
+                    <li class="l"><a href="index.html">Startseite</a></li>
+                    <li class="L"><a href="spiel.html">Spiele</a></li>
+                    <li class="l"><a href="Canada.html">WC Kanada</a></li>
+                    <li class="l"><a href="mexico.html">WC Mexiko</a></li>
+                    <li class="l"><a href="USA.html">WC Usa</a></li>
+                    <li class="l"><a href="quizz.html">Quizz</a></li>
+
+                </ul>
+
+            </nav>
+        </div>
+
+
+    </header>
+
+    <div id="wc26">
+        <h1>WC2026 SPIEL</h1>
+    </div>
+
+
+    <div class="widget-container">
+
+        <api-sports-widget data-type="config" data-key="df6c79c04f6be6f9fc6f49981578bcfd" data-sport="football"
+            data-lang="en" data-theme="dark" data-show-errors="true" data-show-logos="true" data-favorite="true">
+        </api-sports-widget>
+        <api-sports-widget data-type="games" data-league="1" data-season="2026">
+        </api-sports-widget>
+    </div>
+
+    <div id="standings-container"></div>
+    <div id="matches"></div>
+
+    <div id="matches-container">
+        <div id=matches-group></div>
+        <hr>
+        <div id=matches-next></div>
+    </div>
+
+    <script src="spieljs.js"></script>
+
+    <footer id="foo">
+        <div class="footer_nav">
+            <div id="medien">
+                <a href="#"><span><img src="img/icons8-instagram.svg" alt="Icons instagram Stahfoot"></span></a>
+                <a href="#"><span><img src="img/icons8-facebook.svg" alt="Icons facebook Stahfoot"></span></a>
+                <a href="#"><span><img src="img/icons8-whatsapp.svg" alt="Icons whatsapp Stahfoot"></span></a>
+            </div>
+
+            <div id="link">
+                <a href="index.html"><span>Home</span></a>
+                <a href="quizz.html"><span>Quizz</span></a>
+                <a href="spiel.html"><span>Spiele</span></a>
+                <a href="Canada.html"><span>Kanada</span></a>
+                <a href="mexico.html"><span>Mexico</span></a>
+                <a href="USA.html"><span>Usa</span></a>
+            </div>
+        </div>
+
+        <div id="ticker_track">
+            <span>Wilkommen<img src="img/icons8-football.gif" alt="Weisser Fussball rollt über den Boden">zu<img
+                    src="img/icons8-football.gif" alt="Weisser Fussball rollt über den Boden">unsere<img
+                    src="img/icons8-football.gif" alt="Weisser Fussball rollt über den Boden">Webseite<img
+                    src="img/icons8-football.gif" alt="Weisser Fussball rollt über den Boden"> WorldCup<img
+                    src="img/icons8-football.gif" alt="Weisser Fussball rollt über den Boden">2026</span>
+        </div>
+
+        <span id="copyright">© 2026 StahFoot | All Rights reserved 2026</span>
+
+    </footer>
+
+</body>
+
+</html>

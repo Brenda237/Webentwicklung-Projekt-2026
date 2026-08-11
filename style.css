@@ -1,0 +1,1384 @@
+/*IMPORT DER SCHRIFTART DER WEBSEITE*/
+@font-face {
+    font-family: "fcw26"; 
+    src: url("font/Fixture-Medium.ttf") format("truetype"); 
+}
+
+@font-face {
+    font-family: "fcw26b"; 
+    src: url("font/Slice Display.ttf") format("truetype");
+    
+}
+
+@font-face {
+    font-family: "fcw26l"; 
+    src: url("font/Inter_regular.ttf") format("truetype");
+} 
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body{
+
+    background-color: rgba(209, 210, 237, 0.373);
+    display: grid;
+    grid-template-rows: auto ;
+  gap: 9px;
+  font-family: "fcw26l";
+}
+
+
+/******************HEADER****************************************************/
+
+
+header{
+    position: sticky;
+    z-index: 1000;
+  
+}
+
+#container{
+    display: flex;
+    justify-content: space-between;
+    background-color: #04133e;
+    align-items: center;
+    font-family: "fcw26", sans serif;
+}
+#logo{
+ 
+  height: 100%;
+  width: 180px;
+  padding:18px;  
+}
+
+#menu{
+
+     align-content: start;
+     text-align: start;
+     position: relative;
+     z-index: 100;
+     top:0px;
+    
+}
+
+
+#burger{
+
+    display: block;
+  text-align: center;
+  cursor: pointer;
+    line-height: 40px;
+ padding: 10px;
+ color: white;
+
+}
+ 
+.list {
+
+  position: absolute;
+  right:0 ;
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: space-around;
+    height: 0px;
+    background-color: #04133e;
+    top: -2px;
+    border-radius: 10px;
+    padding: 0;
+    
+  
+}
+
+  .list li{
+    visibility: hidden;
+    opacity: 0;
+    width: 100%;
+    padding: 12px 0;
+    align-self: center;
+    list-style-type: none;
+    transition: all 0.2s ease;
+  }
+
+ .list li a{
+    text-decoration: none;
+    width: 100%;
+    text-align: center;
+    align-self: center;
+    align-content: center;
+     color: white;
+
+ }
+  
+ #close{
+    text-align: right;
+    padding-right: 20px;
+ }
+
+ #end{
+    cursor: pointer;
+    color:aliceblue;
+    padding: 5px 5px;
+    border-color: #a3b1d6;
+    border: 1px solid;
+    border-radius: 6px;
+ }
+
+  .list .l:hover{
+    transition: all 0.2s ease;
+   transform: translateY(-5%);
+   cursor: pointer;
+
+  }
+  .L{
+    background-color: rgba(140, 230, 208, 0.4);
+  }
+
+  .list a:hover, .slide1-content h1:hover{
+    color: #00d2b5;
+    transform: scale(1.1);
+    transform-origin: left center;
+    transition: all 0.2s ease;
+  }
+
+  #check{
+    display: none;
+  }
+  #check:checked ~ .list li{
+    opacity: 1;
+    visibility: visible;
+}
+  #check:checked ~ .list{
+    height: 370px;
+
+  }
+ 
+  #check:checked +label #burger{
+   display: none;
+  }
+
+  /******************HOME PAGE****************************************************/
+  /*SLIDE 1*/
+
+.slider-wrapper {
+  position: relative; 
+  margin: 0 ;   
+}
+
+#slide_container {
+  display: grid;                               
+  grid-auto-flow: column;                      
+  grid-auto-columns: 100%;              
+  
+  overflow-x: auto;                            
+  scrollbar-width: none;               
+  
+  scroll-snap-type: x mandatory;               
+  scroll-behavior: smooth;                   
+  width: 100%;                               
+  margin: 0;                           
+}
+
+.slide1, .slide2 {
+  position: relative;                         
+  height: auto;                               
+  overflow: hidden;                        
+}
+
+.slide-btn {
+    position: absolute;
+    top: 35%;
+    transform: translateY(50%);
+    z-index: 10; 
+    /* Design */
+    background-color: rgba(30, 30, 30, 0);
+    color: #ffffff;
+    border: none;
+    font-size: 32px;
+    width: 45px;
+    height: 55px;
+    cursor: pointer;
+    border-radius: 10px;
+    
+    /* Pfeile ausrichten */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.slide-btn:hover {
+    background-color: rgba(216, 10, 10, 0.611);
+    transform: scale(1.3);
+    transition: 0.4s;
+}
+
+.prev-btn {
+    left: 15px;
+}
+
+.next-btn {
+    right: 15px;
+}
+
+.slide1{
+    position: relative;
+    overflow: hidden;
+    height: 400px;
+}
+
+.slide1-bg{
+    position: absolute;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+
+.gradient1{
+    position: absolute;
+    background: linear-gradient(
+        to top, 
+        rgba(0, 0, 0, 0.786),
+        transparent
+  );
+  inset: 0;
+  z-index: 1;
+}
+
+.slide1-content{
+    position: absolute;
+    z-index: 2;
+    bottom: 25px;
+    font-family: "fcw26", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: lighter;
+    font-style: normal;
+    font-size: 20px;
+    margin-left: 30px;
+    color: aliceblue;
+}
+
+
+
+.slide1-content h1 {
+  line-height: 1;
+  margin: 0;
+  font-size: 25px;
+}
+
+.big {
+  font-size: 2.5em;
+  font-family: "fcw26", sans-serif;
+  font-weight: bolder;
+  line-height: 0.8em;
+}
+
+.slide2{
+    position: relative;
+    overflow: hidden;
+    height: 400px;
+}
+
+.slide2-bg{
+    position: absolute;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+}
+
+ /*CONTENT-GRID*/
+
+.content{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+      margin: 0 7px; 
+      justify-items: center;
+      align-items: center;
+       line-height: 1.5em;
+       font-family: "fcw26l";
+       background-color: rgba(203, 203, 206, 0.229);
+}
+
+hr{
+    border: 0.4px solid rgb(98, 95, 95);
+    width: 100%;
+    margin: 25px;
+}
+
+.toronto-story,
+.mexico-story,
+.usa-story
+{
+    height: 400px;
+    width: 100%;
+}
+
+.img-toronto{
+    background-image: url("img/toronto.JPG.jpeg");
+       background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 65%;
+}
+
+#toronto-text,
+#mexico-text,
+#usa-text{
+  padding: 10px;
+}
+
+#toronto-text span,
+#mexico-text span,
+#usa-text span{
+    font-size: 1.4em;
+    font-family: "fcw26";
+}
+
+
+
+.img-mexico{
+    background-image: url("img/mexiko.jpg.jpeg");
+       background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 65%;
+}
+  
+
+    .img-usa{
+    background-image: url("img/Boston.jpeg");
+       background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 65%;
+}
+
+    div .toronto-story:hover,
+    div .usa-story:hover,
+    div .mexico-story:hover{
+     
+        box-shadow: 0 6px 4px 1px rgba(125, 125, 146, 0.336);
+}
+
+
+
+
+/*SLIDE 2*/
+
+
+#country{
+    display: flex;
+    background-color: #04133e;
+    min-height: 440px;
+    height: auto;
+    padding:10px 0 ;
+    scroll-snap-type: x mandatory;
+    overflow-x: scroll;
+    scrollbar-width: none;
+    scroll-behavior: auto;
+      margin: 7px; 
+
+}
+
+
+.slide {
+    min-width: 100%;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    height: auto;
+}
+
+.gp_name {
+    font-family: "fcw26", sans serif;
+    color: aliceblue;
+    font-size: 30px;
+    width: 100%;
+    text-decoration: none; 
+    text-align: center;
+}
+
+
+
+.gp_name:hover {
+    color: #00d2b5;
+    transition: color 500ms ease;
+    cursor: pointer;
+}
+
+
+.wrapper{
+    min-height: 90%;
+    display: grid;
+    min-width: 361px;
+    width: 80%;
+    align-self: center;
+    gap: 10px;
+    grid-template-columns: 1fr 1fr;
+    padding: 10px;
+    margin: 0;
+
+}
+
+.block{
+    min-height:290px;
+    border-radius: 20px;
+    min-width: 180px;
+    width: 100%;
+    background-repeat: no-repeat;
+    background-position:center;
+    background-size: contain;
+    overflow: hidden;
+}
+
+/******************KANADA SEITE***********************************************/
+.bg{
+    position: relative;
+    height: 400px;
+    width: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+.bg img{
+    position: absolute;
+    object-fit: cover;
+    overflow: hidden;
+    height:100%;
+    width: 100%;
+    z-index: 1;
+
+}
+
+#spur{
+    position: absolute;
+     background: linear-gradient(
+        to top, 
+        rgba(3, 2, 2, 0.786),
+        transparent
+  );
+  inset: 0;
+      height:100%;
+    width: 100%;
+z-index: 2;
+}
+
+.bg{
+    position: relative;
+}
+
+#text{
+    position: absolute;
+    bottom: 20px;
+    left: 10px;
+
+    z-index: 3;
+    color: white;
+    font-family: "fcw26";
+}
+
+#text h1{
+    font-size: 2em;
+}
+
+/*stadien*/
+
+.titel-stadien,
+.titel-hotels{
+    border-left: 6px solid #04133e;
+    margin:27px 7px;
+    padding: 10px 0;
+    background-color: #00d2b5;
+    width: 100%;
+    min-width: 300px;
+}
+
+.titel-stadien h1,
+.titel-hotels h1{
+    padding-left: 15px;
+    font-family: "fcw26l";
+    font-size: 1.5em;
+}
+
+.stadion-content{
+    display: grid;
+    grid-template-rows: repeat(2,1fr) ;
+    margin: 0 20px;
+}
+
+
+.std{
+    background-color: #04133e;
+    display: grid;
+    grid-template-rows: repeat(2,1fr);
+    height: 550px;
+    border-radius: 14px ;
+    margin:7px;
+}
+
+
+.std:hover{
+    transform: translateY(-2px);
+    box-shadow: 6px 0 5px 5px rgba(93, 93, 136, 0.202);
+    transition: 0.2s ease;
+}
+
+.bmo-img{
+    background-image:url("img/bmo.jpeg") ;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.olympic-img{
+    background-image:url("img/Olympic_Stadium.jpeg") ;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+}
+.bc-img{
+    background-image:url("img/BC-Place-06.jpg") ;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.commonwealth-img{
+    background-image:url("img/commonwealth.jpeg") ;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+
+.description-b{
+    display: grid;
+        padding: 14px;
+        align-items: center;
+    }
+
+.description-b .name{
+        font-family: "fcw26";
+         color: #00d2b5;
+        font-size: 1.9em;
+        
+
+    }
+
+.description, .stadion-zahlen span{
+        color: rgb(198, 205, 209);
+        margin-top: 10px;
+        margin-bottom: 0px;
+     }
+
+.stadion-zahlen{
+    display: flex;
+    gap: 30px;
+    margin-bottom: 20px;
+    font-family: "fcw26l";
+}
+
+.stadion-zahlen .zahl_tit{
+    font-size: 1.0em;
+    color: #00d2b5;
+    font-size: 1.9em;
+    font-family: "fcw26";
+}
+
+a{
+    list-style: none;
+}
+
+.hotels{
+    margin: 20px;
+    min-height: 400px;
+}
+
+.hotels-content{
+    display: grid;
+   grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    width: 100%;
+    height: auto;
+}
+
+
+
+
+.hotel1,
+.hotel2,
+.hotel3{
+    display: grid;
+    grid-template-rows: 1fr 2fr;
+    width: 100%;
+    background-color:#087b72;
+    border-radius: 15px;
+    box-shadow: 0 3px 20px 1px rgb(163, 192, 198);
+}
+.hotel1 .img-hotel,
+.hotel2 .img-hotel,
+.hotel3 .img-hotel
+{
+    height: 50px;
+    justify-self: center;
+    padding-top: 20px;
+    align-self: center;
+}
+
+.maps-hotels{
+    background-color: rgb(255, 255, 255);
+}
+
+.maps-hotels span{
+    font-family: "fcw26l";
+    font-size: 1.1em;
+    color: #04133e;
+}
+
+.maps-hotels {
+    line-height: 1.3;
+    color: #343742;
+    padding: 6px;
+    font-size: 0.9em;
+    padding: 20px;
+    height:auto;
+}
+
+.maps-btn{
+    display: inline-block;
+    margin-top: 5px;;
+    padding: 8px 16px;
+
+    background-color: #2a59da;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: .3s ease;
+}
+
+.maps-btn:hover{
+    box-shadow: 6px 0 5px 1px rgb(100, 100, 145);
+    transform: scaleX(106%);
+    transition: all 0.5s ease;
+}
+
+/******************USA SEITE***********************************************/
+
+.metlife-img{
+    background-image:url("img/metlife.jpeg") ;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;    
+}
+
+.sofi-img{
+    background-image:url("img/sofi-stadium.jpg") ;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover; 
+}
+
+.at-img{
+    background-image:url("img/at&t_stadum.jpg") ;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover; 
+}
+
+.ms-img{
+    background-image:url("img/atlanta_stadium.jpeg") ;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover; 
+}
+/******************MEXIKO SEITE***********************************************/
+
+.azteca-img{
+    background-image:url("img/Estadio\ Azteca.jpeg") ;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;    
+}
+
+.bbva-img{
+    background-image:url("img/Estadio\ BBVA.jpeg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover; 
+}
+
+.akron-img{
+    background-image:url("img/Estadio\ Akron.jpeg") ;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover; 
+}
+
+.universitario-img{
+    background-image:url("img/Estadio\ Universitario.jpeg") ;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover; 
+}
+
+/*******************SPIEL***************************************************/
+
+        #wc26 {
+            color: #141414;
+            margin: 0;
+            text-align: center;
+            background-color: #00d2b5;
+            padding: 20px;
+            max-width: 100vw; 
+            font-family: "fcw26";
+        }
+
+        /* Container für das Spiel-Widget */
+        .widget-container {
+            max-width: 100vw; 
+            margin: 0 10px; 
+        }
+
+        
+        #standings-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(332px, 1fr));
+            gap: 20px;
+            max-width: 100vw;
+            margin: 0 auto;
+        }
+
+       
+        .group-box {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            font-size: 13px; 
+        }
+
+        .group-header {
+            background-color: #2a2a2a;
+            color: #fff;
+            padding: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-align: left;
+        }
+ .group-header:hover{
+     border-top: 3px solid #00d2b5; 
+     color:#00d2b5;
+ }
+        .standings-table {
+            width: 100%;
+            text-align: left;
+            padding-left: 10px;
+        }
+
+        .standings-table th {
+            color: #888;
+            padding: 8px 10px;
+            font-weight: normal;
+            border-bottom: 1px solid #333;
+        }
+
+        .standings-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #2a2a2a;
+            color: #ccc;
+        }
+
+        /* Supprime la bordure de la dernière ligne */
+        .standings-table tr:last-child td {
+            border-bottom: none;
+        }
+
+#matches-group, #matches-next{
+    
+    display: grid;
+    gap: 15px;
+    grid-template-columns: repeat(2, 1fr);
+    margin:auto;
+    width: 95vw;
+}
+
+
+#matches-container{
+    max-width: 100vw;
+}
+
+#matches-container hr{
+    border: none;
+    background-color: #333333;
+    height: 1px;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 95%;
+    margin: 20px 10px ;
+    overflow: visible; 
+}
+
+#matches-container hr::before {
+    content: "";
+    width: 60%;
+    height: 6px;
+    background-color: #18cfc0 ; 
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.match-card{
+    background:#1b1b1b;
+    border-radius:12px;
+    padding:20px;
+    
+    min-height: 110px;
+    min-width: 120px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.3);
+
+    display: flex;
+    flex-direction: column;       
+    justify-content: center;        
+    align-items: center;           
+    text-align: center; 
+}
+
+.match-card:hover{
+    transform: translateY(-5%);
+    border-bottom: 4px solid #18cfc0;
+    transition: all 0.2s ease ;
+}
+
+.match-card:hover #score{
+        color: #18cfc0;
+    }
+
+#score{
+    font-size: 2rem;
+    
+}
+
+.match-date{
+    text-align:center;
+    color:#18cfc0;
+    font-size:14px;
+    margin-bottom:12px;
+}
+
+.match-teams{
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:12px;
+    color: aliceblue;
+}
+
+.match-ground{
+    display: flex;
+    align-items: center;
+    color:#9a9a9a;
+    font-size:14px;
+    gap: 5px;
+}
+
+/******************QUIZZ SEITE***********************************************/
+.quizz{
+
+    position: relative;
+
+    min-height: 80vh;
+
+    display: grid;
+    place-items: center;
+
+    padding: 20px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.65),
+        rgba(34, 37, 54, 0.65)
+    ),
+    url("img/quizz_picture.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    overflow: hidden;
+}
+
+
+/* CARTE DU QUIZ */
+
+.startquizz,
+#level,
+#question1,
+#question2,
+#question3,
+#question4,
+#resultat{
+    
+    width: 70%;
+    
+    max-width: 720px;
+    margin: 0 50px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 35px;
+    color: white;
+    justify-self: center;
+    display: grid;
+    gap: 30px;
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.3);
+    animation: fade 0.4s ease;
+}
+
+/* TITEL-QUIZZ */
+
+.start_text,
+#levelwahl,
+.frage1,
+.frage2,
+.frage3,
+.frage4,
+.result{
+    font-family: "fcw26l";
+    text-align: center;
+    line-height: 1.2;
+    
+}
+
+
+/* INPUT NAME */
+
+#name{
+    width: 90%;
+    padding: 15px;
+    justify-self: center;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+
+
+.quizz button{
+     padding: 7px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: "fcw26";
+    transition: all 0.25s ease;
+    background: white;
+    color: #04133e;
+    margin: 8px 0;
+}
+
+
+/* HOVER */
+
+.quizz button:hover{
+     transform: translateY(-3px);
+    background:#00d2b5;
+    color: black;
+}
+
+
+/* RICHTIGE ANTWORT */
+
+.true{
+    background-color: #00b140 !important;
+     color: white !important;
+}
+
+
+/* FALSCHE ANTWORT */
+
+.false{
+    background-color: #d62828 !important ;
+    color: white !important;
+}
+
+
+/* BOUTON START */
+
+#startbtn{
+    background: #00d2b5;
+    color: black;
+    font-weight: bold;
+}
+
+
+/* BOUTON NEXT */
+
+#next1,
+#next2,
+#next3,
+#next4{
+    background: #04133e;
+    color: white;
+    margin: 20px 0 0 5px;
+}
+
+
+/* ANIMATION */
+
+@keyframes fade{
+
+    from{
+
+        opacity: 0;
+
+        transform: translateY(20px);
+
+    }
+
+    to{
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+}
+
+
+
+
+
+/*FOOTER****************************************************/
+
+footer{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+min-width: 100%;
+background-color: #04133e;
+background-image: url("img/footer_supporters_icon.png");
+color: rgb(255, 255, 255);
+font-family: "fcw26";
+height: 320px;
+}
+
+
+
+#ticker_track{
+  width: auto;
+  overflow: hidden;
+  white-space: nowrap;
+    
+    
+}
+
+#ticker_track  img {
+        filter: invert(1);
+    }
+
+
+#ticker_track span{
+    display: inline-block;
+    font-family: "fcw26b";
+    font-size: 3.5em;
+  padding-left: 100%;
+  animation: scroll 15s linear infinite;
+}
+
+
+.footer_nav {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  margin-left: 20px;
+  padding: 20px 0 0 0;
+  width: 100%;
+}
+
+#link{
+   width: 30%;
+     display: grid;
+  grid-template-columns: repeat(2,1fr);
+  margin-left: 20px;
+  gap: 10px;
+  padding: 10px 0 0 0;
+}
+
+
+
+.footer_nav a{
+  text-decoration: none;
+  font-size: 1rem;
+  color: rgb(255, 255, 255);
+  padding: 4px;
+}
+
+.footer_nav a:hover{
+    background-color: #00d2b5;
+    transform: translateY(-3px);
+    transition: all 0.3s ease;
+}
+
+#medien{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    width: 100%;
+}
+
+#medien img{
+    height: 30px;
+}
+
+#copyright{
+    text-align: center;
+    padding-bottom: 20px;
+    justify-self: center;
+}
+@keyframes scroll{
+  from {transform: translateX(0);}
+  to{ transform: translateX(-125%);}
+}
+
+ @media  screen and (min-width:1157px ){
+
+ 
+    /******KANADA-SEITE**************************************************************/
+.stadion-content{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    align-items: stretch;
+    margin: 0 50px;
+}
+
+    #text{
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+
+    z-index: 3;
+    color: white;
+    font-family: "fcw26";
+}
+
+#text h1{
+    font-size: 4em;
+    
+}
+.std{
+    display:grid;
+    grid-template-columns:30% 55%;
+    grid-template-rows:none;
+    height:100%;
+    overflow: hidden;
+}
+
+
+.description-b{
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.stadion-zahlen{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.hotels-content{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 9px;
+    width: 100%;
+    height: 420px;
+}
+
+.maps-hotels {
+    line-height: 1.3;
+    color: #343742;
+    padding: 6px;
+    font-size: 0.9em;
+    padding: 20px;
+    height:250px;
+}
+
+ }
+
+  @media  screen and (min-width:720px) {
+
+    /**********************HEADER***********************************************************/
+    
+     #container{
+       height: 74px;
+      }
+      
+
+      #logo{ 
+            margin-top:23px ; 
+            }
+     .list{
+            position: static;
+            left: 21%;
+            width: 500px;
+            display: flex;
+            flex-direction: row;     
+            justify-content: space-around;
+            list-style-type: none;
+            text-align: start;
+           transition: none;
+            padding: 0;
+            margin: 0;
+            height: 50px;
+            background-color: transparent;
+            top: 20px;
+        }
+
+        #close{
+            display: none;
+        }
+
+        .list li, .list a{
+          
+               width: 100%;
+             text-align: center;
+             align-self: center;
+    
+        }
+
+        .list li{
+            visibility: visible;
+            opacity: 1;
+            padding: 16px 20px;
+            transition: none; 
+        }
+   
+      #check,  #burger{
+        display: none;
+      }
+
+       /******************HOME PAGE****************************************************/
+  /*SLIDE 1*/
+      
+   #slide_container{
+    height: 650px;
+    grid-template-columns: 100% ;
+    margin: 0px;
+    }
+
+    .slide1, .slide2{
+        height: auto;
+    }
+
+    /*CONTENT-GRID*/
+    .content{
+        flex-wrap: nowrap;
+        height: 450px;
+        width: 100%;
+        gap: 10px;
+        margin: 0 7px; 
+     
+        justify-content: center;
+    }
+
+    hr{
+        display: none;
+    }
+
+    .toronto-story,
+    .mexico-story,
+    .usa-story{
+      height: 430px;
+        width: 30%;
+        top: 0;
+    }
+
+    .img-mexico,
+    .img-toronto,
+    .img-usa{
+        height: 57%;
+    }
+
+
+    /*SLIDE 2*/
+
+    .slide{
+        margin: 40px;
+    }
+
+    .wrapper{
+    min-height: 90%;
+    display: grid;
+    width: 100%;
+    align-self: center;
+    grid-template-columns: repeat(4, auto);
+    margin: 0 ;
+    padding: 0;
+}
+
+.block{
+    margin: 0;
+}
+    /***********SPIELE************************************************/
+     #matches-group,
+    #matches-next {
+        grid-template-columns: repeat(4, 1fr);
+     
+        margin: 50px auto;
+    }
+    .match-card{
+        background:#1b1b1b;
+        border-radius:12px;
+        padding:20px;  
+        min-height: 100px;
+    
+        }
+    #matches-container hr{
+     display: flex;
+    }
+
+
+/*******QUIZZ*************************************************************/
+ .startquizz,
+    #level,
+    #question1,
+    #question2,
+    #question3,
+    #question4,
+    #resultat{
+
+        padding: 25px;
+    }
+
+    .start_text{
+        font-size: 28px;
+    }
+
+  }
+
+
